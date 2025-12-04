@@ -1,0 +1,121 @@
+# ============================
+# ENUMS
+# ============================
+enum AccountStatus {
+    CREATED
+    ACTIVATED
+    SUSPENDED
+}
+
+enum TransactionType {
+    DEBIT
+    CREDIT
+}
+
+# ============================
+# TYPES DTOs
+# ============================
+type CustomerDto {
+    id: ID
+    identity: String
+    firstName: String
+    lastName: String
+}
+
+type BankAccountDto {
+    id: ID
+    rib: String
+    balance: Float
+    status: AccountStatus
+    customerId: ID
+}
+
+type TransactionDto {
+    id: ID
+    date: String
+    amount: Float
+    type: TransactionType
+    bankAccountId: ID
+}
+
+# ============================
+# REQUEST INPUTS
+# ============================
+input AddCustomerRequest {
+    identity: String!
+    firstName: String!
+    lastName: String!
+}
+
+input UpdateCustomerRequest {
+    identity: String!
+    firstName: String!
+    lastName: String!
+}
+
+input AddBankAccountRequest {
+    rib: String!
+    balance: Float!
+    identity: String!
+}
+
+input AddWirerTransferRequest {
+    rib: String!
+    amount: Float!
+    type: TransactionType!
+}
+
+input GetTransactionListRequest {
+    bankAccountId: ID!
+    startDate: String!
+    endDate: String!
+}
+
+# ============================
+# RESPONSES
+# ============================
+type AddCustomerResponse {
+    customer: CustomerDto
+    message: String
+}
+
+type UpdateCustomerResponse {
+    customer: CustomerDto
+    message: String
+}
+
+type AddBankAccountResponse {
+    bankAccount: BankAccountDto
+    message: String
+}
+
+type AddWirerTransferResponse {
+    transaction: TransactionDto
+    message: String
+}
+
+# ============================
+# QUERIES
+# ============================
+type Query {
+    customers: [CustomerDto]
+    customerByIdentity(identity: String!): CustomerDto
+
+    bankAccounts: [BankAccountDto]
+    bankAccountByRib(rib: String!): BankAccountDto
+
+    getTransactions(dto: GetTransactionListRequest): [TransactionDto]
+}
+
+# ============================
+# MUTATIONS
+# ============================
+type Mutation {
+    addCustomer(dto: AddCustomerRequest): AddCustomerResponse
+    updateCustomer(dto: UpdateCustomerRequest): UpdateCustomerResponse
+    deleteCustomer(id: ID!): Boolean
+
+    addBankAccount(dto: AddBankAccountRequest): AddBankAccountResponse
+
+    addWirerTransfer(dto: AddWirerTransferRequest): AddWirerTransferResponse
+}

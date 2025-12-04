@@ -1,0 +1,23 @@
+package ma.formations.rest.tprest.domaine;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
+import lombok.*;
+
+import java.io.Serializable;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ArticleDTO implements Serializable {
+    private Long id;
+
+    @Size(min = 1, max = 30, message = "description size must be between 1 and 30")
+    private String description;
+
+    private Double price;
+
+    @Min(value = 1, message = "The quantity value must be greater than 1")
+    private Double quantity;
+}
